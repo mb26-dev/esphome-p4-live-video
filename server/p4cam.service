@@ -1,0 +1,18 @@
+[Unit]
+Description=Live camera video for an ESP32-P4 display
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+# The configuration may hold camera passwords, so only root can read it and the service gets a copy
+LoadCredential=conf:/etc/p4cam.conf
+ExecStart=/usr/local/bin/p4cam ${CREDENTIALS_DIRECTORY}/conf
+Restart=always
+RestartSec=5
+DynamicUser=yes
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,6 @@
+__pycache__/
+*.o
+server/p4cam
+server/p4cam.conf
+tests/decoder_test
+tests/*.bin
